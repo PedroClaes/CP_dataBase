@@ -130,11 +130,11 @@ def processar_evento():
         BEGIN
             -- If e else para fazer a aplicação do ajuste de acordo com o evento
             IF v_evento = 'RADIACAO' THEN
-                v_fator := 0.8; -- Queda de 20%
+                v_fator := 0.8; -- Diminui 20%
             ELSIF v_evento = 'DESCOBERTA_MINA' THEN
-                v_fator := 1.5; -- Aumento de 50%
+                v_fator := 1.5; -- Aumenta 50%
             ELSE
-                v_fator := 1.0; -- Mantém o preço original por segurança
+                v_fator := 1.0; -- Mantém o preço original
             END IF;
             
             -- Percorre os ativos do banco e aplica as alterações
